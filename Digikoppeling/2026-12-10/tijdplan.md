@@ -12,7 +12,6 @@
 | 10:00| Welkom & Mededelingen <BR>   | Peter Haasnoot (Logius) |
 | 10:05| [Verslag vorige vergadering](https://github.com/Logius-standaarden/Overleg/blob/main/Digikoppeling/2026-09-24/2026-6-18%20%20Verslag%20TO%20Digikoppeling%20v1.0..pdf)       |    Peter Haasnoot (Logius) |
 |10:15 | [Digikoppeling Toekomstvisie](#digikoppeling-toekomstvisie--uitwerking-nav-themadag) <BR> - vervolg 24/6 Themadag Digikoppeling| Peter Haasnoot (Logius) | 
-|10:20 | REST API profiel verwijzing naar ADR 2.2 | Tim vd Lippe (Logius) |  
 |10:20 | Releaseplanning Digikoppeling | Peter Haasnoot (Logius) |  
 |10:45| [GraphQL Onderzoek (Q4)](#graphql) | Nil Barua (Logius)  |
 |10:55 | Pauze|
