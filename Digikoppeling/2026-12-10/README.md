@@ -34,7 +34,6 @@ donderdag 10 december 2026
 | 10:00| Welkom & Mededelingen <BR>   | Peter Haasnoot (Logius) |
 | 10:05| [Verslag vorige vergadering](https://github.com/Logius-standaarden/Overleg/blob/main/Digikoppeling/2026-09-24/2026-6-18%20%20Verslag%20TO%20Digikoppeling%20v1.0..pdf)       |    Peter Haasnoot (Logius) |
 |10:15 | [Digikoppeling Toekomstvisie](#digikoppeling-toekomstvisie--uitwerking-nav-themadag) <BR> - vervolg 24/6 Themadag Digikoppeling| Peter Haasnoot (Logius) | 
-|10:20 | REST API profiel verwijzing naar ADR 2.2 | Tim vd Lippe (Logius) |  
 |10:20 | Releaseplanning Digikoppeling | Peter Haasnoot (Logius) |  
 |10:45| [GraphQL Onderzoek (Q4)](#graphql) | Nil Barua (Logius)  |
 |10:55 | Pauze|
@@ -59,5 +58,4 @@ Dit overleg is openbaar. Aanmelden kan door te mailen naar digikoppeling@logius.
 * OIN-Stelsel [issue #52] [SubOIN niet onder externe numer reeksen](https://github.com/Logius-standaarden/OIN-Stelsel/pull/52) (15 september 2026), _Status: Gereed_
 * OIN-Stelsel [issue #51] [Verwijder geldigheidsduur SubOIN](https://github.com/Logius-standaarden/OIN-Stelsel/pull/51) (10 september 2026), _Status: Gereed_
 * OIN-Stelsel [issue #49] [RFC ... Aanpassen term brinnummer](https://github.com/Logius-standaarden/OIN-Stelsel/issues/49) (3 september 2026), _Status: Gereed_
-* Digikoppeling-Koppelvlakstandaard-GB [issue #19] [Toevoegen acknowledge bericht na bestandoverdracht.](https://github.com/Logius-standaarden/Digikoppeling-Koppelvlakstandaard-GB/issues/19) (10 februari 2026), _Status: In onderzoek_
-* Digikoppeling-Koppelvlakstandaard-GB [issue #18] [Toevoegen POLL Principe](https://github.com/Logius-standaarden/Digikoppeling-Koppelvlakstandaard-GB/issues/18) (10 februari 2026), _Status: Ter goedkeuring_
+* Digikoppeling-Koppelvlakstandaard-GB [issue #18] [Toevoegen POLL Principe](https://github.com/Logius-standaarden/Digikoppeling-Koppelvlakstandaard-GB/issues/18) (10 februari 2026), _Status: Gereed_
