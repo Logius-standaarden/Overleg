@@ -14,7 +14,7 @@
 |10:10 | [Digikoppeling Toekomstvisie](#digikoppeling-toekomstvisie--uitwerking-nav-themadag)| Peter Haasnoot (Logius) | 
 |10:35 | [Releaseplanning Digikoppeling](https://github.com/orgs/Logius-standaarden/projects/4/views/1) | Peter Haasnoot (Logius) |  
 |10:45 | [Start KPAPI WG GraphQL](#graphql) | Nil Barua (Logius)  |
-|10:50 | Update werkgroep Versiebeheer Digikoppeling/FSC standaard & implementaties| Bas van Hengstum (Rechtspraak)  |
+|10:50 | [Update werkgroep Versiebeheer Digikoppeling/FSC standaard & implementaties](#versiebeheer-fsc)| Bas van Hengstum (Rechtspraak)  |
 |11:05 | Pauze|
 |11:10| Bespreken (overige) Wijzigingsvoorstellen |Peter Haasnoot (Logius)|
 |11:15 | [FSC Stand van zaken & Beheer](#fsc-signing-service-v100-concept)| Stas Mironov (Logius)|
