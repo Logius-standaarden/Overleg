@@ -31,6 +31,36 @@ Op developer.overheid heeft Joost Farla een aantal artikelen geschreven over Gra
 - https://developer.overheid.nl/blog/2026/08/26/graphql-3-schema-ontwerp
 - https://developer.overheid.nl/blog/2026/09/02/graphql-4-afwegingskader
 
+
+## Versiebeheer FSC
+
+De werkkgroep versiebeheer stelt voor de volgende formulering te gebruiken:
+
+### Operationele afspraken voor FSC 
+
+#### FSC standaard
+
+Tussen opeenvolgende major releases van de FSC standaard wordt minimaal een termijn van 1 jaar aangehouden. 
+(Hier kan van worden afgeweken om zwaarwegende redenen,  bijvoorbeeld aanpassingen in het kader van beveiliging)  
+
+#### FSC implementaties
+
+Implementaties van FSC volgen de standaard volgens een N, N-1 systematiek:
+
+Als een nieuwe FSC standaard versie N uitkomt dienen partijen binnen 1 jaar over te stappen in hun implementatie naar de nieuwe versie N.
+De vorige versie van de standaard (versie N-1) wordt in implementaties dus alleen in het overgangsjaar nog ondersteund/toegestaan.
+
+Toelichting:
+Bij het uitbrengen van nieuwe versies van de FSC standaard neemt het aantal implementaties van verschillende versies in gebruik bij partijen veelal toe. Het probleem hierbij is:
+- Aanbieders kunnen implementaties van oude versies niet uitschakelen zolang afnemers nog niet over zijn;
+- Afnemers zijn doorgaans afhankelijk van meerdere aanbieders , zolang deze nog niet allemaal over zijn op een nieuwe versie moeten meerdere implementaties van (verouderde) versies worden onderhouden;
+
+De N,N-1 afspraak lost dit probleem op en zorgt ervoor dat partijen bijblijven met de laatste versie van de standaard;
+
+NB In het Technisch overleg Digikoppeling 24/9/2026 is dit onderwerp besproken en was men het eens met een N, N-1 aanpak. Hoe de afspraak verder kan worden
+geformaliseerd wordt nog onderzocht;
+
+
 ## Grote Berichten
 
 __[aktualiseren[__
