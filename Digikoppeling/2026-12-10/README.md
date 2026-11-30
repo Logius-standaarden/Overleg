@@ -35,7 +35,7 @@ donderdag 10 december 2026
 | 10:05| [Verslag vorige vergadering](https://github.com/Logius-standaarden/Overleg/blob/main/Digikoppeling/2026-09-24/2026-6-18%20%20Verslag%20TO%20Digikoppeling%20v1.0..pdf)       |    Peter Haasnoot (Logius) |
 |10:10 | [Digikoppeling Toekomstvisie](#digikoppeling-toekomstvisie--uitwerking-nav-themadag)| Peter Haasnoot (Logius) | 
 |10:35 | [Releaseplanning Digikoppeling](https://github.com/orgs/Logius-standaarden/projects/4/views/1) | Peter Haasnoot (Logius) |  
-|10:45 | [Start KPAPI WG GraphQL](#graphql) | Nil Barua (Logius)  |
+|10:45 | [Start KPAPI WG GraphQL](#graphql) | Tim van der Lippe (Logius)  |
 |10:50 | [Update werkgroep Versiebeheer Digikoppeling/FSC standaard & implementaties](#versiebeheer-fsc)| Bas van Hengstum (Rechtspraak)  |
 |11:05 | Pauze|
 |11:10| Bespreken (overige) Wijzigingsvoorstellen |Peter Haasnoot (Logius)|
@@ -126,22 +126,6 @@ NB In het Technisch overleg Digikoppeling 24/9/2026 is dit onderwerp besproken e
 geformaliseerd wordt nog onderzocht;
 
 
-## Grote Berichten
-
-__[aktualiseren[__
-In voorgaande TO's kwam naar voren dat Grote Berichten complex is om te implementeren.
-Ook is het koppelvlak toegespitst op een messaging aanpak op basis van XML, zoals beschreven in [het leidend principe](https://gitdocumentatie.logius.nl/publicatie/dk/gb/3.8.1/#leidend-principe).
-Daarom was er behoefte om een REST API equivalent te schrijven voor grote berichten.
-
-Een initiele opzet hiervoor hebben we beschikbaar gemaakt als [ADR module Transfer](https://logius-standaarden.github.io/API-mod-transfer/).
-Deze module maakt gebruik van bestaande HTTP RFC's en veelgebruikte headers zoals "Range" en "Content-Digest".
-Logius heeft als haalbaarheidstoets deze module geimplementeerd in zowel Java als Dotnet, om daarmee ervaring op te doen uit de praktijk.
-Uit deze twee voorbeelden blijkt dat het goed te doen is.
-
-De leden van het TO worden gevraagd deze initiele versie door te nemen en aan te geven welke organisaties dit willen uitproberen in een prototype.
-Nadat er een succesvolle implementatie is die naar tevredenheid van de organisatie(s) functioneert, willen we deze module vaststellen binnen Kennisplatform API's en daarna in een toekomstig TO Digikoppeling deze module toevoegen aan het REST API Profiel.
-
-_De leden van het TO wordt gevraagd in te stemmen met deze aanpak_ 
 
 ## FSC Signing Service (v1.0.0, concept)
 
