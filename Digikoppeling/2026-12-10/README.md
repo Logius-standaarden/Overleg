@@ -33,14 +33,14 @@ donderdag 10 december 2026
 | --- | --- | --- |  
 | 10:00| Welkom & Mededelingen <BR>   | Peter Haasnoot (Logius) |
 | 10:05| [Verslag vorige vergadering](https://github.com/Logius-standaarden/Overleg/blob/main/Digikoppeling/2026-09-24/2026-6-18%20%20Verslag%20TO%20Digikoppeling%20v1.0..pdf)       |    Peter Haasnoot (Logius) |
-|10:15 | [Digikoppeling Toekomstvisie](#digikoppeling-toekomstvisie--uitwerking-nav-themadag) <BR> - vervolg 24/6 Themadag Digikoppeling| Peter Haasnoot (Logius) | 
-|10:20 | Releaseplanning Digikoppeling | Peter Haasnoot (Logius) |  
-|10:45| [GraphQL Onderzoek (Q4)](#graphql) | Nil Barua (Logius)  |
-|10:55 | Pauze|
-|11:05 | Update werkgroep Versiebeheer Digikoppeling/FSC standaard & implementaties| Aarnout Pluijgers (BKWI)  |
+|10:10 | [Digikoppeling Toekomstvisie](#digikoppeling-toekomstvisie--uitwerking-nav-themadag)| Peter Haasnoot (Logius) | 
+|10:35 | [Releaseplanning Digikoppeling](https://github.com/orgs/Logius-standaarden/projects/4/views/1) | Peter Haasnoot (Logius) |  
+|10:45 | [Start KPAPI WG GraphQL](#graphql) | Nil Barua (Logius)  |
+|10:50 | [Update werkgroep Versiebeheer Digikoppeling/FSC standaard & implementaties](#versiebeheer-fsc)| Bas van Hengstum (Rechtspraak)  |
+|11:05 | Pauze|
 |11:10| Bespreken (overige) Wijzigingsvoorstellen |Peter Haasnoot (Logius)|
-|11:20 | [FSC Stand van zaken & Beheer](#fsc-signing-service-v100-concept) <BR> - [Opname EU Interoperability Solution Catalog ](https://interoperable-europe.ec.europa.eu/collection/api4dt/solution/federated-service-connectivity-core-specification)| Stas Mironov (Logius)|
-|11:50 | Rondvraag / Afsluiting | Allen | 
+|11:15 | [FSC Stand van zaken & Beheer](#fsc-signing-service-v100-concept)| Stas Mironov (Logius)|
+|11:55 | Rondvraag / Afsluiting | Allen | 
 
 
 ## Aanmelden
@@ -95,6 +95,36 @@ Op developer.overheid heeft Joost Farla een aantal artikelen geschreven over Gra
 - https://developer.overheid.nl/blog/2026/08/18/graphql-2-flexibiliteit-en-limieten
 - https://developer.overheid.nl/blog/2026/08/26/graphql-3-schema-ontwerp
 - https://developer.overheid.nl/blog/2026/09/02/graphql-4-afwegingskader
+
+
+## Versiebeheer FSC
+
+De werkkgroep versiebeheer stelt voor de volgende formulering te gebruiken:
+
+### Operationele afspraken voor FSC 
+
+#### FSC standaard
+
+Tussen opeenvolgende major releases van de FSC standaard wordt minimaal een termijn van 1 jaar aangehouden. 
+(Hier kan van worden afgeweken om zwaarwegende redenen,  bijvoorbeeld aanpassingen in het kader van beveiliging)  
+
+#### FSC implementaties
+
+Implementaties van FSC volgen de standaard volgens een N, N-1 systematiek:
+
+Als een nieuwe FSC standaard versie N uitkomt dienen partijen binnen 1 jaar over te stappen in hun implementatie naar de nieuwe versie N.
+De vorige versie van de standaard (versie N-1) wordt in implementaties dus alleen in het overgangsjaar nog ondersteund/toegestaan.
+
+Toelichting:
+Bij het uitbrengen van nieuwe versies van de FSC standaard neemt het aantal implementaties van verschillende versies in gebruik bij partijen veelal toe. Het probleem hierbij is:
+- Aanbieders kunnen implementaties van oude versies niet uitschakelen zolang afnemers nog niet over zijn;
+- Afnemers zijn doorgaans afhankelijk van meerdere aanbieders , zolang deze nog niet allemaal over zijn op een nieuwe versie moeten meerdere implementaties van (verouderde) versies worden onderhouden;
+
+De N,N-1 afspraak lost dit probleem op en zorgt ervoor dat partijen bijblijven met de laatste versie van de standaard;
+
+NB In het Technisch overleg Digikoppeling 24/9/2026 is dit onderwerp besproken en was men het eens met een N, N-1 aanpak. Hoe de afspraak verder kan worden
+geformaliseerd wordt nog onderzocht;
+
 
 ## Grote Berichten
 
