@@ -37,7 +37,7 @@ donderdag 10 december 2026
 |10:35 | [Update werkgroep Versiebeheer Digikoppeling/FSC standaard & implementaties](#versiebeheer-fsc)| Bas van Hengstum (Rechtspraak)  |
 |10:55 | [Start KPAPI WG GraphQL](#graphql) |  Tim van der Lippe (Logius)  | 
 |11:00 | Pauze |
-|11:05 | [Releaseplanning Digikoppeling](https://github.com/orgs/Logius-standaarden/projects/4/views/1) |Peter Haasnoot (Logius)  |
+|11:05 | [Releaseplanning Digikoppeling](#releaseplanning) |Peter Haasnoot (Logius)  |
 |11:10 | [FSC Stand van zaken & Beheer](#fsc-signing-service-v100-concept)| Stas Mironov (Logius)|
 |11:55 | Rondvraag / Afsluiting | Allen | 
 
@@ -69,9 +69,9 @@ Dit overleg is openbaar. Aanmelden kan door te mailen naar digikoppeling@logius.
 
 Zie Notitie [Toekomstbeeld Digikoppeling](https://github.com/Logius-standaarden/Digikoppeling-Toekomstvisie/blob/main/Toekomstvisie_Digikoppeling.md)
 
-In dit document wordt een toekomstbeeld geschetst voor de Digikoppeling standaard. Input hiervoor is de themamiddag Toekomstbeeld Digikoppeling van 24/6 (zie: [Verslag themamiddag Toekomstbeeld Digikoppeling 24/6](https://github.com/Logius-standaarden/Overleg/blob/main/Digikoppeling/2026-09-24/20260624_Themadag%20Digikoppeling_verslag.md) )
+In het vorige Technisch Overleg 24/9 is de eerste versie van de notitie besproken en konden de deelnemers zich vinden in de geschetste invulling en richting. De werkgroep toekomstvisie heeft de tekst aangevuld / aangescherpt.
 
-_De TO leden wordt gevraagd in te stemmen met de Toekomstvisie, bij goedkeuring zal deze publiek worden geconsulteerd en voorgelegd aan de MIDO programmeringstafel Gegevensuitwisseling_
+_De TO leden wordt gevraagd in te stemmen met het Toekomstbeeld, bij goedkeuring zal deze publiek worden geconsulteerd en voorgelegd aan de MIDO programmeringstafel Gegevensuitwisseling_
 
 
 
@@ -127,7 +127,14 @@ De N,N-1 afspraak lost dit probleem op en zorgt ervoor dat partijen bijblijven m
 NB In het Technisch overleg Digikoppeling 24/9/2026 is dit onderwerp besproken en was men het eens met een N, N-1 aanpak. Hoe de afspraak verder kan worden
 geformaliseerd wordt nog onderzocht;
 
+_De leden van het TO wordt gevraagd in te stemmen met deze formulering en hun mening te geven over de operationalisering en formalisering in de discussie_
 
+## Releaseplanning
+
+Zie [Releaseplanning Digikoppeling](https://github.com/orgs/Logius-standaarden/projects/4/views/1
+Hierin opgenomen : [Nieuwe versie DK Grote berichten standaard incl. POLL functionaliteit](https://logius-standaarden.github.io/Publicatie-Preview/Digikoppeling-Koppelvlakstandaard-GB/consultatie/poll/)
+
+_De leden van het TO wordt gevraagd in te stemmen met de releaseplanning, de volgende versie van Digikoppeling zal dan met deze onderdelen daarin opgenomen publiek worden geconsulteerd_
 
 ## FSC Signing Service (v1.0.0, concept)
 
