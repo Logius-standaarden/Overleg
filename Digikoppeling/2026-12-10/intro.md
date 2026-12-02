@@ -60,7 +60,10 @@ De N,N-1 afspraak lost dit probleem op en zorgt ervoor dat partijen bijblijven m
 NB In het Technisch overleg Digikoppeling 24/9/2026 is dit onderwerp besproken en was men het eens met een N, N-1 aanpak. Hoe de afspraak verder kan worden
 geformaliseerd wordt nog onderzocht;
 
+## Releaseplanning
 
+Zie [Releaseplanning Digikoppeling](https://github.com/orgs/Logius-standaarden/projects/4/views/1
+Hierin opgenomen : [Nieuwe versie DK Grote berichten standaard incl. POLL functionaliteit](https://logius-standaarden.github.io/Publicatie-Preview/Digikoppeling-Koppelvlakstandaard-GB/consultatie/poll/)
 
 ## FSC Signing Service (v1.0.0, concept)
 
