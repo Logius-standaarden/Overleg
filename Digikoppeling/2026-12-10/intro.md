@@ -2,7 +2,7 @@
 
 Zie Notitie [Toekomstbeeld Digikoppeling](https://github.com/Logius-standaarden/Digikoppeling-Toekomstvisie/blob/main/Toekomstvisie_Digikoppeling.md)
 
-In dit document wordt een toekomstbeeld geschetst voor de Digikoppeling standaard. Input hiervoor is de themamiddag Toekomstbeeld Digikoppeling van 24/6 (zie: [Verslag themamiddag Toekomstbeeld Digikoppeling 24/6](https://github.com/Logius-standaarden/Overleg/blob/main/Digikoppeling/2026-09-24/20260624_Themadag%20Digikoppeling_verslag.md) )
+In het vorige Technisch Overleg 24/9 is de eerste versie van de notitie besproken en konden de deelnemers zich vinden in de geschetste invulling en richting. De werkgroep toekomstvisie heeft de tekst aangevuld / aangescherpt.
 
 _De TO leden wordt gevraagd in te stemmen met het Toekomstbeeld, bij goedkeuring zal deze publiek worden geconsulteerd en voorgelegd aan de MIDO programmeringstafel Gegevensuitwisseling_
 
