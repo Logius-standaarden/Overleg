@@ -16,6 +16,6 @@
 |10:55 | [Start KPAPI WG GraphQL](#graphql) |  Tim van der Lippe (Logius)  | 
 |11:00 | Pauze |
 |11:05 | [Releaseplanning Digikoppeling](#releaseplanning) |Peter Haasnoot (Logius)  |
-|11:10 | [FSC Stand van zaken & Beheer](#fsc-signing-service-v100-concept)| Stas Mironov (Logius)|
+|11:10 | [FSC Stand van zaken & Beheer](#fsc-core--logging-kleine-beheer-patches)| Stas Mironov (Logius)|
 |11:55 | Rondvraag / Afsluiting | Allen | 
 
