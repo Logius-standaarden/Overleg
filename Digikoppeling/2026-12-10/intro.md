@@ -71,9 +71,22 @@ Hierin opgenomen : [Nieuwe versie DK Grote berichten standaard incl. POLL functi
 
 _De leden van het TO wordt gevraagd in te stemmen met de releaseplanning, de volgende versie van Digikoppeling zal dan met deze onderdelen daarin opgenomen publiek worden geconsulteerd_
 
-## FSC Signing Service (v1.0.0, concept)
+## FSC Core & Logging: Kleine beheer patches
 
-__[aktualiseren[__
+- De readmes van alle documenten rondom FSC zijn vernieuwd.
+- De titels en bijschriften van de diagrammen in FSC Core zijn bijgewerkt, zodat ze aansluiten bij de huidige terminologie van de standaard (bv. "Create a Contract with a ServiceConnectionGrant" in plaats van "Create an authorization to connect"). 
+- FSC Logging had nog steeds referenties naar oude `cdi claim`, deze is vervangen met `act` en`sub` om beter aan te sluiten bij de conventionele begrippen rondom delegatie.
+- Wat referenties naar concept documenten zijn ook verwijderd.
+- Het concept `Profile` is samengevoegd met `Group`.
+- Verouderde foutcodes zijn ook verwijderd van de Outway
+- Spelfouten verbeterd
+
+## FSC Core: Delegator type
+Wijzigingsvoorstel: [Add delegator type](https://github.com/Logius-standaarden/fsc-core/pull/74)
+
+De Delegator krijgt een type (`delegator.type`), welke standaard de `DELEGATOR_TYPE_DELEGATOR` blijft. Extensies kunnen hiermee eigen Delegator types (en Grant types) toevoegen; dit is primair nodig voor de FSC Signing Service extensie. Contracten met een niet ondersteund type worden afgewezen met een nieuwe foutcode. Dit is om backwards-compatibility te waarborgen.
+
+## FSC Signing Service (v1.0.0, concept)
 FSC Signing Service is een extensie op FSC Core waarmee organisaties zonder eigen FSC Manager toch als Delegator kunnen deelnemen aan een FSC Group. Een Signing Service is zelf een Peer die een multi-tenant Manager exploiteert en namens Managed Peers Contracten aanmaakt, ontvangt en ondertekent. 
 Ondertekenen kan pas nadat een bevoegd vertegenwoordiger zich heeft geauthenticeerd via een vertrouwde authenticatiedienst (bv eHerkenning of eIDAS); de handtekening bevat een authentication proof zonder persoonsgegevens, dat andere Peers via de audit trail API kunnen verifiëren. 
 De scope is beperkt - de Delegatee en de niet-gedelegeerde provider houden een eigen Manager. De extensie vervangt `External Contract Reference` door cryptografisch verifieerbare delegatie.
@@ -81,3 +94,14 @@ De scope is beperkt - de Delegatee en de niet-gedelegeerde provider houden een e
 - [het conceptdocument](https://gitlab.com/rinis-oss/fsc/signing-service/-/blob/main/docs/fsc-signing-service-extension-v1.0.0.md?ref_type=heads&plain=0)
 - [Notulen FSC sub-WG](https://github.com/Logius-standaarden/Overleg/blob/main/FSC/notulen/20260716.md#3-demonstratie-proof-of-concept-signing-service)
 - [Presentatie](https://github.com/Logius-standaarden/Overleg/blob/main/FSC/presentaties/hld.pdf)
+
+## FSC Logging: standaardisatie met andere logging standaarden
+Wijzigingsvoorstel: [Voeg `trace_id` en `span_id` optioneel toe aan log records](https://github.com/Logius-standaarden/fsc-logging/pull/11)
+
+Vorig TO zijn er meerdere vragen binnengekomen over het feit dat FSC Logging nog niet compatibel zou zijn met andere logging standaarden binnen de GDI en FDS (LDV en ADL).
+De integratie met `trace_id` miste - deze hebben we nu toegevoegd. Verder was het voorstel om de `parent-id` over te nemen als `span-id` voor de logregel. Daarmee is het mogelijk voor FSC logging om in te toekomst hier naar te verwijzen met eigenlijk logregels die als `parent-span-id` het `span-id` hebben van het request.
+
+Deze changes zijn alleen nog niet geimplementeerd in openFSC. De verwachting is dat het niet heel lastig zou moeten zijn en wij gaan proberen om dit voor de start van de mogelijke publieke consultatie af te hebben.
+
+⁠
+
