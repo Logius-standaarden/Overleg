@@ -6,7 +6,7 @@ In het vorige Technisch Overleg 24/9 is de eerste versie van de notitie besproke
 
 Een specifiek bespreekpunt is : Datum Einde Ondersteuning in [Life cycle management op huidige koppelvlak standaarden](https://github.com/Logius-standaarden/Digikoppeling-Toekomstvisie/blob/main/Toekomstvisie_Digikoppeling.md#61-life-cycle-management-op-huidige-koppelvlak-standaarden) 
 
-_De TO leden wordt gevraagd in te stemmen met het Toekomstbeeld, bij goedkeuring zal deze publiek worden geconsulteerd en voorgelegd aan de MIDO programmeringstafel Gegevensuitwisseling_
+_De TO-leden worden gevraagd in te stemmen met het Toekomstbeeld, bij goedkeuring zal dit publiek worden geconsulteerd en voorgelegd aan de MIDO programmeringstafel Gegevensuitwisseling_
 
 
 ## GraphQL
@@ -61,7 +61,7 @@ De N,N-1 afspraak lost dit probleem op en zorgt ervoor dat partijen bijblijven m
 NB In het Technisch overleg Digikoppeling 24/9/2026 is dit onderwerp besproken en was men het eens met een N, N-1 aanpak. Hoe de afspraak verder kan worden
 geformaliseerd wordt nog onderzocht;
 
-_De leden van het TO wordt gevraagd in te stemmen met deze formulering en hun mening te geven over de operationalisering en formalisering in de discussie_
+_De leden van het TO worden gevraagd in te stemmen met deze formulering en hun mening te geven over de operationalisering en formalisering in de discussie_
 
 ## Releaseplanning
 
@@ -69,7 +69,7 @@ Zie [Releaseplanning Digikoppeling](https://github.com/orgs/Logius-standaarden/p
 
 Hierin opgenomen : [Nieuwe versie DK Grote berichten standaard incl. POLL functionaliteit](https://logius-standaarden.github.io/Publicatie-Preview/Digikoppeling-Koppelvlakstandaard-GB/consultatie/poll/)
 
-_De leden van het TO wordt gevraagd in te stemmen met de releaseplanning, de volgende versie van Digikoppeling zal dan met deze onderdelen daarin opgenomen publiek worden geconsulteerd_
+_De leden van het TO worden gevraagd in te stemmen met de releaseplanning, de volgende versie van Digikoppeling zal dan met deze onderdelen daarin opgenomen publiek worden geconsulteerd_
 
 ## FSC Core & Logging: Kleine beheer patches
 
@@ -93,7 +93,7 @@ De scope is beperkt - de Delegatee en de niet-gedelegeerde provider houden een e
 
 - [het conceptdocument](https://gitlab.com/rinis-oss/fsc/signing-service/-/blob/main/docs/fsc-signing-service-extension-v1.0.0.md?ref_type=heads&plain=0)
 - [Notulen FSC sub-WG](https://github.com/Logius-standaarden/Overleg/blob/main/FSC/notulen/20261124.md)
-- [Presentatie](https://github.com/Logius-standaarden/Overleg/blob/main/FSC/fscupdate20261124.pptx).
+- [Presentatie](https://github.com/Logius-standaarden/Overleg/blob/main/FSC/presentaties/fscupdate20261124.pptx)
 
 ## FSC Logging: standaardisatie met andere logging standaarden
 Wijzigingsvoorstel: [Voeg `trace_id` en `span_id` optioneel toe aan log records](https://github.com/Logius-standaarden/fsc-logging/pull/11)
@@ -102,6 +102,3 @@ Vorig TO zijn er meerdere vragen binnengekomen over het feit dat FSC Logging nog
 De integratie met `trace_id` ontbrak. Deze is nu wel toegevoegd. Verder was het voorstel om de `parent-id` over te nemen als `span-id` voor de logregel. Daarmee is het mogelijk voor FSC logging om in te toekomst hier naar te verwijzen met eigenlijk logregels die als `parent-span-id` het `span-id` hebben van het request.
 
 Deze changes zijn alleen nog niet geïmplementeerd in openFSC. De verwachting is dat het niet heel lastig zou moeten zijn. Het streven is deze af te ronden vóór de start van de publieke consultatie.
-
-⁠
-
