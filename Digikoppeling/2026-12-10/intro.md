@@ -99,9 +99,9 @@ De scope is beperkt - de Delegatee en de niet-gedelegeerde provider houden een e
 Wijzigingsvoorstel: [Voeg `trace_id` en `span_id` optioneel toe aan log records](https://github.com/Logius-standaarden/fsc-logging/pull/11)
 
 Vorig TO zijn er meerdere vragen binnengekomen over het feit dat FSC Logging nog niet compatibel zou zijn met andere logging standaarden binnen de GDI en FDS (LDV en ADL).
-De integratie met `trace_id` miste - deze hebben we nu toegevoegd. Verder was het voorstel om de `parent-id` over te nemen als `span-id` voor de logregel. Daarmee is het mogelijk voor FSC logging om in te toekomst hier naar te verwijzen met eigenlijk logregels die als `parent-span-id` het `span-id` hebben van het request.
+De integratie met `trace_id` ontbrak. Deze is nu wel toegevoegd. Verder was het voorstel om de `parent-id` over te nemen als `span-id` voor de logregel. Daarmee is het mogelijk voor FSC logging om in te toekomst hier naar te verwijzen met eigenlijk logregels die als `parent-span-id` het `span-id` hebben van het request.
 
-Deze changes zijn alleen nog niet geimplementeerd in openFSC. De verwachting is dat het niet heel lastig zou moeten zijn en wij gaan proberen om dit voor de start van de mogelijke publieke consultatie af te hebben.
+Deze changes zijn alleen nog niet geïmplementeerd in openFSC. De verwachting is dat het niet heel lastig zou moeten zijn. Het streven is deze af te ronden vóór de start van de mogelijke publieke consultatie.
 
 ⁠
 
