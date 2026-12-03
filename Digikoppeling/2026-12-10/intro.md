@@ -1,13 +1,22 @@
 ## Digikoppeling Toekomstvisie : Uitwerking nav Themadag 
 
+### Notitie Toekomstbeeld Digikoppeling
+
 Zie Notitie [Toekomstbeeld Digikoppeling](https://github.com/Logius-standaarden/Digikoppeling-Toekomstvisie/blob/main/Toekomstvisie_Digikoppeling.md)
 
 In het vorige Technisch Overleg 24/9 is de eerste versie van de notitie besproken en konden de deelnemers zich vinden in de geschetste invulling en richting. De werkgroep toekomstvisie heeft de tekst aangevuld / aangescherpt.
 
 Een specifiek bespreekpunt is : Datum Einde Ondersteuning in [Life cycle management op huidige koppelvlak standaarden](https://github.com/Logius-standaarden/Digikoppeling-Toekomstvisie/blob/main/Toekomstvisie_Digikoppeling.md#61-life-cycle-management-op-huidige-koppelvlak-standaarden) 
 
-_De TO-leden worden gevraagd in te stemmen met het Toekomstbeeld, bij goedkeuring zal dit publiek worden geconsulteerd en voorgelegd aan de MIDO programmeringstafel Gegevensuitwisseling_
+_De TO-leden worden gevraagd in te stemmen met het Toekomstbeeld, bij goedkeuring zal dit publiek worden geconsulteerd en voorgelegd aan de MIDO programmeringstafel Gegevensuitwisseling._
 
+### Notitie LCM-principes Digikoppeling (Concept)
+
+Zie Notitie [LCM-principes Digikoppeling](https://github.com/Logius-standaarden/Digikoppeling-Toekomstvisie/blob/main/LCM-principes%20Digikoppeling.md). 
+
+De werkgroep werkt aan een nadere uitwerking van LCM principes. Het is de bedoeling is dat deze LCM principes in de Digikoppeling architectuur en in het Digikoppeling beheermodel gaan landen.
+
+_De TO leden wordt gevraagd feedback te geven op de concept notitie._
 
 ## GraphQL
 
@@ -22,7 +31,7 @@ Vorig TO hebben de leden ingestemd met het voorstel om na te gaan of binnen het 
 
  In de laatste bijeenkomst van het Kennisplatform API's is een sessie gewijd aan GraphQL,  er was belangstelling om een werkgroep te starten om inzet en mogelijkheden voor profilering verder te onderzoeken. 
 
-_De leden van het TO worden opgeroepen om deel te nemen aan de WG GraphQL - of hiervoor binnen de eigen organisatie na te gaan of een collega kan deelnemen_ 
+_De leden van het TO worden opgeroepen om deel te nemen aan de WG GraphQL - of hiervoor binnen de eigen organisatie na te gaan of een collega kan deelnemen._ 
 
 Ter informatie:
 Op developer.overheid heeft Joost Farla een aantal artikelen geschreven over GraphQL
@@ -54,7 +63,7 @@ Toelichting: bij het uitbrengen van nieuwe versies van de FSC standaard neemt he
 
 De N, N-1 afspraak lost dit probleem op en zorgt ervoor dat partijen bijblijven met de laatste versie van de standaard. In het Technisch Overleg Digikoppeling van 24/9/2026 is dit onderwerp besproken en was men het eens met een N, N-1 aanpak. Hoe de afspraak verder kan worden geformaliseerd, wordt nog onderzocht.
 
-_De leden van het TO wordt gevraagd in te stemmen met deze formulering en hun mening te geven over de operationalisering en formalisering in de discussie_
+_De leden van het TO wordt gevraagd in te stemmen met deze formulering en hun mening te geven over de operationalisering en formalisering in de discussie._
 
 ### Wijzigingen FSC Core, Logging en Signing Service
 
