@@ -16,7 +16,7 @@ Zie Notitie [LCM-principes Digikoppeling](https://github.com/Logius-standaarden/
 
 De werkgroep werkt aan een nadere uitwerking van LCM principes. Het is de bedoeling is dat deze LCM principes in de Digikoppeling architectuur en in het Digikoppeling beheermodel gaan landen.
 
-_De TO leden wordt gevraagd feedback te geven op de concept notitie._
+_De TO-leden wordt gevraagd feedback te geven op de concept notitie._
 
 ## GraphQL
 
