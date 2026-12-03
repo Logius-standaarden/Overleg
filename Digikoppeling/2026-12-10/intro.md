@@ -92,8 +92,8 @@ Ondertekenen kan pas nadat een bevoegd vertegenwoordiger zich heeft geauthentice
 De scope is beperkt - de Delegatee en de niet-gedelegeerde provider houden een eigen Manager. De extensie vervangt `External Contract Reference` door cryptografisch verifieerbare delegatie.
 
 - [het conceptdocument](https://gitlab.com/rinis-oss/fsc/signing-service/-/blob/main/docs/fsc-signing-service-extension-v1.0.0.md?ref_type=heads&plain=0)
-- [Notulen FSC sub-WG](https://github.com/Logius-standaarden/Overleg/blob/main/FSC/notulen/20260716.md#3-demonstratie-proof-of-concept-signing-service)
-- [Presentatie](https://github.com/Logius-standaarden/Overleg/blob/main/FSC/presentaties/hld.pdf)
+- [Notulen FSC sub-WG](https://github.com/Logius-standaarden/Overleg/blob/main/FSC/notulen/20261124.md)
+- [Presentatie](https://github.com/Logius-standaarden/Overleg/blob/main/FSC/fscupdate20261124.pptx).
 
 ## FSC Logging: standaardisatie met andere logging standaarden
 Wijzigingsvoorstel: [Voeg `trace_id` en `span_id` optioneel toe aan log records](https://github.com/Logius-standaarden/fsc-logging/pull/11)
