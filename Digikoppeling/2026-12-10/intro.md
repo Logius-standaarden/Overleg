@@ -41,6 +41,14 @@ Op developer.overheid heeft Joost Farla een aantal artikelen geschreven over Gra
 - https://developer.overheid.nl/blog/2026/08/26/graphql-3-schema-ontwerp
 - https://developer.overheid.nl/blog/2026/09/02/graphql-4-afwegingskader
 
+## Releaseplanning
+
+Zie [Releaseplanning Digikoppeling](https://github.com/orgs/Logius-standaarden/projects/4/views/1)
+
+Hierin opgenomen : [Nieuwe versie DK Grote berichten standaard incl. POLL functionaliteit](https://logius-standaarden.github.io/Publicatie-Preview/Digikoppeling-Koppelvlakstandaard-GB/consultatie/poll/)
+
+_De leden van het TO wordt gevraagd in te stemmen met de releaseplanning, de volgende versie van Digikoppeling zal dan met deze onderdelen daarin opgenomen publiek worden geconsulteerd_
+
 
 ## FSC
 
