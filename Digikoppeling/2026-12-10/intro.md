@@ -33,72 +33,48 @@ Op developer.overheid heeft Joost Farla een aantal artikelen geschreven over Gra
 - https://developer.overheid.nl/blog/2026/09/02/graphql-4-afwegingskader
 
 
-## Versiebeheer FSC
+## FSC
 
-De werkgroep versiebeheer stelt voor de volgende formulering te gebruiken:
+FSC staat dit overleg met twee punten op de agenda: een voorstel voor versiebeheer van de standaard en een aantal wijzigingen in FSC Core en FSC Logging, waaronder een eerste concept van de extensie FSC Signing Service.
+Deze wijzigingen betreffen een minor change.
 
-### Operationele afspraken voor FSC 
+### Versiebeheer
 
-#### FSC standaard
+De werkgroep versiebeheer stelt voor de volgende formulering op te nemen in de operationele afspraken voor FSC:
 
-Tussen opeenvolgende major releases van de FSC standaard wordt minimaal een termijn van 1 jaar aangehouden. 
-(Hier kan van worden afgeweken om zwaarwegende redenen,  bijvoorbeeld aanpassingen in het kader van beveiliging)  
+> **FSC standaard**
+> Tussen opeenvolgende major releases van de FSC standaard wordt minimaal een termijn van 1 jaar aangehouden. Hier kan om zwaarwegende redenen van worden afgeweken, bijvoorbeeld bij aanpassingen in het kader van beveiliging.
+>
+> **FSC implementaties**
+> Implementaties van FSC volgen de standaard volgens een N, N-1 systematiek. Als een nieuwe versie N van de FSC standaard uitkomt, dienen partijen binnen 1 jaar met hun implementatie over te stappen naar versie N. De vorige versie (N-1) wordt in implementaties dus alleen in het overgangsjaar nog ondersteund/toegestaan.
 
-#### FSC implementaties
-
-Implementaties van FSC volgen de standaard volgens een N, N-1 systematiek:
-
-Als een nieuwe FSC standaard versie N uitkomt dienen partijen binnen 1 jaar over te stappen in hun implementatie naar de nieuwe versie N.
-De vorige versie van de standaard (versie N-1) wordt in implementaties dus alleen in het overgangsjaar nog ondersteund/toegestaan.
-
-Toelichting:
-Bij het uitbrengen van nieuwe versies van de FSC standaard neemt het aantal implementaties van verschillende versies in gebruik bij partijen veelal toe. Het probleem hierbij is:
+Toelichting: bij het uitbrengen van nieuwe versies van de FSC standaard neemt het aantal verschillende versies dat bij partijen in gebruik is veelal toe. Het probleem hierbij is:
 - Aanbieders kunnen implementaties van oude versies niet uitschakelen zolang afnemers nog niet over zijn;
-- Afnemers zijn doorgaans afhankelijk van meerdere aanbieders, zolang deze nog niet allemaal over zijn op een nieuwe versie moeten meerdere implementaties van (verouderde) versies worden onderhouden;
+- Afnemers zijn doorgaans afhankelijk van meerdere aanbieders. Zolang deze nog niet allemaal over zijn op een nieuwe versie, moeten meerdere implementaties van (verouderde) versies worden onderhouden.
 
-De N,N-1 afspraak lost dit probleem op en zorgt ervoor dat partijen bijblijven met de laatste versie van de standaard;
+De N, N-1 afspraak lost dit probleem op en zorgt ervoor dat partijen bijblijven met de laatste versie van de standaard. In het Technisch Overleg Digikoppeling van 24/9/2026 is dit onderwerp besproken en was men het eens met een N, N-1 aanpak. Hoe de afspraak verder kan worden geformaliseerd, wordt nog onderzocht.
 
-NB In het Technisch overleg Digikoppeling 24/9/2026 is dit onderwerp besproken en was men het eens met een N, N-1 aanpak. Hoe de afspraak verder kan worden
-geformaliseerd wordt nog onderzocht;
+_De leden van het TO wordt gevraagd in te stemmen met deze formulering en hun mening te geven over de operationalisering en formalisering in de discussie_
 
-_De leden van het TO worden gevraagd in te stemmen met deze formulering en hun mening te geven over de operationalisering en formalisering in de discussie_
+### Wijzigingen FSC Core, Logging en Signing Service
 
-## Releaseplanning
+#### #1 FSC Signing Service [v1.0.0, concept](https://gitlab.com/rinis-oss/fsc/signing-service/-/blob/main/docs/fsc-signing-service-extension-v1.0.0.md?ref_type=heads&plain=0) 
+Dit is een extensie op FSC Core waarmee organisaties zonder eigen FSC Manager toch als Delegator kunnen deelnemen aan een FSC Group. Een Signing Service is zelf een Peer die een multi-tenant Manager exploiteert en namens Managed Peers Contracten aanmaakt, ontvangt en ondertekent. Ondertekenen kan pas nadat een bevoegd vertegenwoordiger zich heeft geauthenticeerd via een vertrouwde authenticatiedienst (bv. eHerkenning of eIDAS). 
 
-Zie [Releaseplanning Digikoppeling](https://github.com/orgs/Logius-standaarden/projects/4/views/1)
+De handtekening bevat een authentication proof zonder persoonsgegevens, die andere Peers via de audit trail API kunnen verifiëren. De scope is beperkt: de Delegatee en de niet-gedelegeerde provider houden een eigen Manager. De extensie vervangt `External Contract Reference` door cryptografisch verifieerbare delegatie. Zie het conceptdocument, de [notulen van de FSC sub-WG](https://github.com/Logius-standaarden/Overleg/blob/main/FSC/notulen/20261124.md) en de [presentatie van de subwerkgroep](https://github.com/Logius-standaarden/Overleg/blob/main/FSC/fscupdate20261124.pptx).
 
-Hierin opgenomen : [Nieuwe versie DK Grote berichten standaard incl. POLL functionaliteit](https://logius-standaarden.github.io/Publicatie-Preview/Digikoppeling-Koppelvlakstandaard-GB/consultatie/poll/)
+Om deze extensie mogelijk te maken krijgt de Delegator in FSC Core een type (`delegator.type`), met `DELEGATOR_TYPE_DELEGATOR` als standaardwaarde ([wijzigingsvoorstel: Add delegator type](https://github.com/Logius-standaarden/fsc-core/pull/74)). Extensies kunnen hiermee eigen Delegator types (en Grant types) toevoegen. Om backwards-compatibility te waarborgen worden Contracten met een niet ondersteund type afgewezen met een nieuwe foutcode.
 
-_De leden van het TO worden gevraagd in te stemmen met de releaseplanning, de volgende versie van Digikoppeling zal dan met deze onderdelen daarin opgenomen publiek worden geconsulteerd_
+#### #2 FSC Logging - `trace_id` en `span_id` worden optioneel toegevoegd aan log records ([wijzigingsvoorstel](https://github.com/Logius-standaarden/fsc-logging/pull/11)). 
+Vorig Technisch Overleg kwamen er meerdere vragen over de compatibiliteit van FSC Logging met andere logging standaarden binnen de GDI en FDS (LDV en ADL), omdat de integratie met `trace_id` ontbrak. Die is nu toegevoegd. Daarnaast wordt de `parent-id` overgenomen als `span-id` van de logregel. Daarmee kan FSC Logging in de toekomst verwijzen naar eigen logregels die als `parent-span-id` het `span-id` van het request hebben. Deze wijzigingen zijn nog niet geïmplementeerd in openFSC. De verwachting is dat dit niet heel lastig is. Het streven is dit af te ronden vóór de start van de publieke consultatie.
 
-## FSC Core & Logging: Kleine beheer patches
+#### #3 Kleine beheerpatches FSC core & logging:
+- De readmes van alle documenten rondom FSC zijn vernieuwd;
+- De titels en bijschriften van de diagrammen in FSC Core sluiten nu aan bij de huidige terminologie van de standaard (bv. "Create a Contract with a ServiceConnectionGrant" in plaats van "Create an authorization to connect");
+- In FSC Logging is de oude `cdi` claim vervangen door `act` en `sub`, zodat deze beter aansluit bij de gangbare begrippen rondom delegatie;
+- Enkele referenties naar conceptdocumenten zijn verwijderd;
+- Het concept `Profile` is samengevoegd met `Group`;
+- Verouderde foutcodes zijn verwijderd van de Outway;
+- Spelfouten zijn verbeterd.
 
-- De readmes van alle documenten rondom FSC zijn vernieuwd.
-- De titels en bijschriften van de diagrammen in FSC Core zijn bijgewerkt, zodat ze aansluiten bij de huidige terminologie van de standaard (bv. "Create a Contract with a ServiceConnectionGrant" in plaats van "Create an authorization to connect"). 
-- FSC Logging had nog steeds referenties naar oude `cdi claim`, deze is vervangen met `act` en`sub` om beter aan te sluiten bij de conventionele begrippen rondom delegatie.
-- Wat referenties naar concept documenten zijn ook verwijderd.
-- Het concept `Profile` is samengevoegd met `Group`.
-- Verouderde foutcodes zijn ook verwijderd van de Outway
-- Spelfouten verbeterd
-
-## FSC Core: Delegator type
-Wijzigingsvoorstel: [Add delegator type](https://github.com/Logius-standaarden/fsc-core/pull/74)
-
-De Delegator krijgt een type (`delegator.type`), welke standaard de `DELEGATOR_TYPE_DELEGATOR` blijft. Extensies kunnen hiermee eigen Delegator types (en Grant types) toevoegen; dit is primair nodig voor de FSC Signing Service extensie. Contracten met een niet ondersteund type worden afgewezen met een nieuwe foutcode. Dit is om backwards-compatibility te waarborgen.
-
-## FSC Signing Service (v1.0.0, concept)
-FSC Signing Service is een extensie op FSC Core waarmee organisaties zonder eigen FSC Manager toch als Delegator kunnen deelnemen aan een FSC Group. Een Signing Service is zelf een Peer die een multi-tenant Manager exploiteert en namens Managed Peers Contracten aanmaakt, ontvangt en ondertekent. 
-Ondertekenen kan pas nadat een bevoegd vertegenwoordiger zich heeft geauthenticeerd via een vertrouwde authenticatiedienst (bv eHerkenning of eIDAS); de handtekening bevat een authentication proof zonder persoonsgegevens, dat andere Peers via de audit trail API kunnen verifiëren. 
-De scope is beperkt - de Delegatee en de niet-gedelegeerde provider houden een eigen Manager. De extensie vervangt `External Contract Reference` door cryptografisch verifieerbare delegatie.
-
-- [het conceptdocument](https://gitlab.com/rinis-oss/fsc/signing-service/-/blob/main/docs/fsc-signing-service-extension-v1.0.0.md?ref_type=heads&plain=0)
-- [Notulen FSC sub-WG](https://github.com/Logius-standaarden/Overleg/blob/main/FSC/notulen/20261124.md)
-- [Presentatie](https://github.com/Logius-standaarden/Overleg/blob/main/FSC/presentaties/fscupdate20261124.pptx)
-
-## FSC Logging: standaardisatie met andere logging standaarden
-Wijzigingsvoorstel: [Voeg `trace_id` en `span_id` optioneel toe aan log records](https://github.com/Logius-standaarden/fsc-logging/pull/11)
-
-Vorig TO zijn er meerdere vragen binnengekomen over het feit dat FSC Logging nog niet compatibel zou zijn met andere logging standaarden binnen de GDI en FDS (LDV en ADL).
-De integratie met `trace_id` ontbrak. Deze is nu wel toegevoegd. Verder was het voorstel om de `parent-id` over te nemen als `span-id` voor de logregel. Daarmee is het mogelijk voor FSC logging om in te toekomst hier naar te verwijzen met eigenlijk logregels die als `parent-span-id` het `span-id` hebben van het request.
-
-Deze changes zijn alleen nog niet geïmplementeerd in openFSC. De verwachting is dat het niet heel lastig zou moeten zijn. Het streven is deze af te ronden vóór de start van de publieke consultatie.
+_De leden van het TO wordt gevraagd in te stemmen met deze wijzigingen_
