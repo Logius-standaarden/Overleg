@@ -36,6 +36,7 @@ Op developer.overheid heeft Joost Farla een aantal artikelen geschreven over Gra
 ## FSC
 
 FSC staat dit overleg met twee punten op de agenda: een voorstel voor versiebeheer van de standaard en een aantal wijzigingen in FSC Core en FSC Logging, waaronder een eerste concept van de extensie FSC Signing Service.
+Deze wijzigingen betreffen een minor change.
 
 ### Versiebeheer
 
