@@ -20,7 +20,6 @@
 
 donderdag 10 december 2026
 
-# Concept
 
 ## Agenda 
 
@@ -38,7 +37,7 @@ donderdag 10 december 2026
 |10:55 | [Start KPAPI WG GraphQL](#graphql) |  Tim van der Lippe (Logius)  | 
 |11:00 | Pauze |
 |11:05 | [Releaseplanning Digikoppeling](#releaseplanning) |Peter Haasnoot (Logius)  |
-|11:10 | [FSC Stand van zaken & Beheer](#fsc-signing-service-v100-concept)| Stas Mironov (Logius)|
+|11:10 | [FSC Stand van zaken & Beheer](#fsc-core--logging-kleine-beheer-patches)| Stas Mironov (Logius)|
 |11:55 | Rondvraag / Afsluiting | Allen | 
 
 
@@ -54,9 +53,8 @@ Dit overleg is openbaar. Aanmelden kan door te mailen naar digikoppeling@logius.
 * fsc-logging [issue #6] [Voeg `trace_id` toe aan log record](https://github.com/Logius-standaarden/fsc-logging/issues/6) (19 februari 2026), _Status: Ter goedkeuring_
 
 ### Overige punten
-* fsc-core [issue #76] [werk README bij](https://github.com/Logius-standaarden/fsc-core/pull/76) (2 december 2026), _Status: In bewerking_
 * Digikoppeling-Koppelvlakstandaard-REST-API [issue #68] [Fsc signing service verduidelijken voor DK](https://github.com/Logius-standaarden/Digikoppeling-Koppelvlakstandaard-REST-API/pull/68) (1 december 2026), _Status: Ter goedkeuring_
-* fsc-core [issue #74] [Add delegator type](https://github.com/Logius-standaarden/fsc-core/pull/74) (6 oktober 2026), _Status: In bewerking_
+* fsc-core [issue #74] [Add delegator type](https://github.com/Logius-standaarden/fsc-core/pull/74) (6 oktober 2026), _Status: Ter goedkeuring_
 * fsc-logging [issue #11] [Voeg `trace_id` en `span_id` optioneel toe aan log records](https://github.com/Logius-standaarden/fsc-logging/pull/11) (15 juli 2026), _Status: Ter goedkeuring_
 
 ## Toelichting
@@ -64,14 +62,23 @@ Dit overleg is openbaar. Aanmelden kan door te mailen naar digikoppeling@logius.
 
 ## Digikoppeling Toekomstvisie : Uitwerking nav Themadag 
 
+### Notitie Toekomstbeeld Digikoppeling
+
 Zie Notitie [Toekomstbeeld Digikoppeling](https://github.com/Logius-standaarden/Digikoppeling-Toekomstvisie/blob/main/Toekomstvisie_Digikoppeling.md)
 
 In het vorige Technisch Overleg 24/9 is de eerste versie van de notitie besproken en konden de deelnemers zich vinden in de geschetste invulling en richting. De werkgroep toekomstvisie heeft de tekst aangevuld / aangescherpt.
 
 Een specifiek bespreekpunt is : Datum Einde Ondersteuning in [Life cycle management op huidige koppelvlak standaarden](https://github.com/Logius-standaarden/Digikoppeling-Toekomstvisie/blob/main/Toekomstvisie_Digikoppeling.md#61-life-cycle-management-op-huidige-koppelvlak-standaarden) 
 
-_De TO leden wordt gevraagd in te stemmen met het Toekomstbeeld, bij goedkeuring zal deze publiek worden geconsulteerd en voorgelegd aan de MIDO programmeringstafel Gegevensuitwisseling_
+_De TO-leden worden gevraagd in te stemmen met het Toekomstbeeld, bij goedkeuring zal dit publiek worden geconsulteerd en voorgelegd aan de MIDO programmeringstafel Gegevensuitwisseling._
 
+### Notitie LCM-principes Digikoppeling (Concept)
+
+Zie Notitie [LCM-principes Digikoppeling](https://github.com/Logius-standaarden/Digikoppeling-Toekomstvisie/blob/main/LCM-principes%20Digikoppeling.md). 
+
+De werkgroep werkt aan een nadere uitwerking van LCM principes. Het is de bedoeling is dat deze LCM principes in de Digikoppeling architectuur en in het Digikoppeling beheermodel gaan landen.
+
+_De TO leden wordt gevraagd feedback te geven op de concept notitie._
 
 ## GraphQL
 
@@ -86,7 +93,7 @@ Vorig TO hebben de leden ingestemd met het voorstel om na te gaan of binnen het 
 
  In de laatste bijeenkomst van het Kennisplatform API's is een sessie gewijd aan GraphQL,  er was belangstelling om een werkgroep te starten om inzet en mogelijkheden voor profilering verder te onderzoeken. 
 
-_De leden van het TO worden opgeroepen om deel te nemen aan de WG GraphQL - of hiervoor binnen de eigen organisatie na te gaan of een collega kan deelnemen_ 
+_De leden van het TO worden opgeroepen om deel te nemen aan de WG GraphQL - of hiervoor binnen de eigen organisatie na te gaan of een collega kan deelnemen._ 
 
 Ter informatie:
 Op developer.overheid heeft Joost Farla een aantal artikelen geschreven over GraphQL
@@ -97,51 +104,48 @@ Op developer.overheid heeft Joost Farla een aantal artikelen geschreven over Gra
 - https://developer.overheid.nl/blog/2026/09/02/graphql-4-afwegingskader
 
 
-## Versiebeheer FSC
+## FSC
 
-De werkgroep versiebeheer stelt voor de volgende formulering te gebruiken:
+FSC staat dit overleg met twee punten op de agenda: een voorstel voor versiebeheer van de standaard en een aantal wijzigingen in FSC Core en FSC Logging, waaronder een eerste concept van de extensie FSC Signing Service.
+Deze wijzigingen betreffen een minor change.
 
-### Operationele afspraken voor FSC 
+### Versiebeheer
 
-#### FSC standaard
+De werkgroep versiebeheer stelt voor de volgende formulering op te nemen in de operationele afspraken voor FSC:
 
-Tussen opeenvolgende major releases van de FSC standaard wordt minimaal een termijn van 1 jaar aangehouden. 
-(Hier kan van worden afgeweken om zwaarwegende redenen,  bijvoorbeeld aanpassingen in het kader van beveiliging)  
+> **FSC standaard**
+> Tussen opeenvolgende major releases van de FSC standaard wordt minimaal een termijn van 1 jaar aangehouden. Hier kan om zwaarwegende redenen van worden afgeweken, bijvoorbeeld bij aanpassingen in het kader van beveiliging.
+>
+> **FSC implementaties**
+> Implementaties van FSC volgen de standaard volgens een N, N-1 systematiek. Als een nieuwe versie N van de FSC standaard uitkomt, dienen partijen binnen 1 jaar met hun implementatie over te stappen naar versie N. De vorige versie (N-1) wordt in implementaties dus alleen in het overgangsjaar nog ondersteund/toegestaan.
 
-#### FSC implementaties
-
-Implementaties van FSC volgen de standaard volgens een N, N-1 systematiek:
-
-Als een nieuwe FSC standaard versie N uitkomt dienen partijen binnen 1 jaar over te stappen in hun implementatie naar de nieuwe versie N.
-De vorige versie van de standaard (versie N-1) wordt in implementaties dus alleen in het overgangsjaar nog ondersteund/toegestaan.
-
-Toelichting:
-Bij het uitbrengen van nieuwe versies van de FSC standaard neemt het aantal implementaties van verschillende versies in gebruik bij partijen veelal toe. Het probleem hierbij is:
+Toelichting: bij het uitbrengen van nieuwe versies van de FSC standaard neemt het aantal verschillende versies dat bij partijen in gebruik is veelal toe. Het probleem hierbij is:
 - Aanbieders kunnen implementaties van oude versies niet uitschakelen zolang afnemers nog niet over zijn;
-- Afnemers zijn doorgaans afhankelijk van meerdere aanbieders, zolang deze nog niet allemaal over zijn op een nieuwe versie moeten meerdere implementaties van (verouderde) versies worden onderhouden;
+- Afnemers zijn doorgaans afhankelijk van meerdere aanbieders. Zolang deze nog niet allemaal over zijn op een nieuwe versie, moeten meerdere implementaties van (verouderde) versies worden onderhouden.
 
-De N,N-1 afspraak lost dit probleem op en zorgt ervoor dat partijen bijblijven met de laatste versie van de standaard;
+De N, N-1 afspraak lost dit probleem op en zorgt ervoor dat partijen bijblijven met de laatste versie van de standaard. In het Technisch Overleg Digikoppeling van 24/9/2026 is dit onderwerp besproken en was men het eens met een N, N-1 aanpak. Hoe de afspraak verder kan worden geformaliseerd, wordt nog onderzocht.
 
-NB In het Technisch overleg Digikoppeling 24/9/2026 is dit onderwerp besproken en was men het eens met een N, N-1 aanpak. Hoe de afspraak verder kan worden
-geformaliseerd wordt nog onderzocht;
+_De leden van het TO wordt gevraagd in te stemmen met deze formulering en hun mening te geven over de operationalisering en formalisering in de discussie._
 
-_De leden van het TO wordt gevraagd in te stemmen met deze formulering en hun mening te geven over de operationalisering en formalisering in de discussie_
+### Wijzigingen FSC Core, Logging en Signing Service
 
-## Releaseplanning
+#### #1 FSC Signing Service [v1.0.0, concept](https://gitlab.com/rinis-oss/fsc/signing-service/-/blob/main/docs/fsc-signing-service-extension-v1.0.0.md?ref_type=heads&plain=0) 
+Dit is een extensie op FSC Core waarmee organisaties zonder eigen FSC Manager toch als Delegator kunnen deelnemen aan een FSC Group. Een Signing Service is zelf een Peer die een multi-tenant Manager exploiteert en namens Managed Peers Contracten aanmaakt, ontvangt en ondertekent. Ondertekenen kan pas nadat een bevoegd vertegenwoordiger zich heeft geauthenticeerd via een vertrouwde authenticatiedienst (bv. eHerkenning of eIDAS). 
 
-Zie [Releaseplanning Digikoppeling](https://github.com/orgs/Logius-standaarden/projects/4/views/1)
+De handtekening bevat een authentication proof zonder persoonsgegevens, die andere Peers via de audit trail API kunnen verifiëren. De scope is beperkt: de Delegatee en de niet-gedelegeerde provider houden een eigen Manager. De extensie vervangt `External Contract Reference` door cryptografisch verifieerbare delegatie. Zie het conceptdocument, de [notulen van de FSC sub-WG](https://github.com/Logius-standaarden/Overleg/blob/main/FSC/notulen/20261124.md) en de [presentatie van de subwerkgroep](https://github.com/Logius-standaarden/Overleg/blob/main/FSC/presentaties/fscupdate20261124.pptx).
 
-Hierin opgenomen : [Nieuwe versie DK Grote berichten standaard incl. POLL functionaliteit](https://logius-standaarden.github.io/Publicatie-Preview/Digikoppeling-Koppelvlakstandaard-GB/consultatie/poll/)
+Om deze extensie mogelijk te maken krijgt de Delegator in FSC Core een type (`delegator.type`), met `DELEGATOR_TYPE_DELEGATOR` als standaardwaarde ([wijzigingsvoorstel: Add delegator type](https://github.com/Logius-standaarden/fsc-core/pull/74)). Extensies kunnen hiermee eigen Delegator types (en Grant types) toevoegen. Om backwards-compatibility te waarborgen worden Contracten met een niet ondersteund type afgewezen met een nieuwe foutcode.
 
-_De leden van het TO wordt gevraagd in te stemmen met de releaseplanning, de volgende versie van Digikoppeling zal dan met deze onderdelen daarin opgenomen publiek worden geconsulteerd_
+#### #2 FSC Logging - `trace_id` en `span_id` worden optioneel toegevoegd aan log records ([wijzigingsvoorstel](https://github.com/Logius-standaarden/fsc-logging/pull/11)). 
+Vorig Technisch Overleg kwamen er meerdere vragen over de compatibiliteit van FSC Logging met andere logging standaarden binnen de GDI en FDS (LDV en ADL), omdat de integratie met `trace_id` ontbrak. Die is nu toegevoegd. Daarnaast wordt de `parent-id` overgenomen als `span-id` van de logregel. Daarmee kan FSC Logging in de toekomst verwijzen naar eigen logregels die als `parent-span-id` het `span-id` van het request hebben. Deze wijzigingen zijn nog niet geïmplementeerd in openFSC. De verwachting is dat dit niet heel lastig is. Het streven is dit af te ronden vóór de start van de publieke consultatie.
 
-## FSC Signing Service (v1.0.0, concept)
+#### #3 Kleine beheerpatches FSC core & logging:
+- De readmes van alle documenten rondom FSC zijn vernieuwd;
+- De titels en bijschriften van de diagrammen in FSC Core sluiten nu aan bij de huidige terminologie van de standaard (bv. "Create a Contract with a ServiceConnectionGrant" in plaats van "Create an authorization to connect");
+- In FSC Logging is de oude `cdi` claim vervangen door `act` en `sub`, zodat deze beter aansluit bij de gangbare begrippen rondom delegatie;
+- Enkele referenties naar conceptdocumenten zijn verwijderd;
+- Het concept `Profile` is samengevoegd met `Group`;
+- Verouderde foutcodes zijn verwijderd van de Outway;
+- Spelfouten zijn verbeterd.
 
-__[aktualiseren[__
-FSC Signing Service is een extensie op FSC Core waarmee organisaties zonder eigen FSC Manager toch als Delegator kunnen deelnemen aan een FSC Group. Een Signing Service is zelf een Peer die een multi-tenant Manager exploiteert en namens Managed Peers Contracten aanmaakt, ontvangt en ondertekent. 
-Ondertekenen kan pas nadat een bevoegd vertegenwoordiger zich heeft geauthenticeerd via een vertrouwde authenticatiedienst (bv eHerkenning of eIDAS); de handtekening bevat een authentication proof zonder persoonsgegevens, dat andere Peers via de audit trail API kunnen verifiëren. 
-De scope is beperkt - de Delegatee en de niet-gedelegeerde provider houden een eigen Manager. De extensie vervangt `External Contract Reference` door cryptografisch verifieerbare delegatie.
-
-- [het conceptdocument](https://gitlab.com/rinis-oss/fsc/signing-service/-/blob/main/docs/fsc-signing-service-extension-v1.0.0.md?ref_type=heads&plain=0)
-- [Notulen FSC sub-WG](https://github.com/Logius-standaarden/Overleg/blob/main/FSC/notulen/20260716.md#3-demonstratie-proof-of-concept-signing-service)
-- [Presentatie](https://github.com/Logius-standaarden/Overleg/blob/main/FSC/presentaties/hld.pdf)
+_De leden van het TO wordt gevraagd in te stemmen met deze wijzigingen_
