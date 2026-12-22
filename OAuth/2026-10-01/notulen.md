@@ -149,5 +149,4 @@ G = gesloten / O = openstaand
 | 011026/34 | Positionering van het profiel (domein Toegang of Gegevensuitwisseling) nader uitzoeken en een voorstel terugkoppelen in het TO. | Logius | O |
 | 011026/35 | In het profiel een notitie opnemen dat publieke CA's de ondersteuning voor client-authenticatie (clientAuth EKU) in hun TLS-certificaten beëindigen, met een verwijzing naar Private CA's| Logius | O |
 | 011026/36 | Addendum op het iGov-profiel opstellen en inbrengen in het TO. | Logius | O |
-| 011026/37 | Samenhang FSC en OAuth aanhangig maken vanuit beleid, onderzoeksresultaten delen en inbrengen op de Programmeringstafel. | Logius | O |
-| 011026/38 | Inleidend document op de backlog zetten. | Logius | O |
+| 011026/37 | Inleidend document op de backlog zetten. | Logius | O |
