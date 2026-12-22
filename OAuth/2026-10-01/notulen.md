@@ -1,93 +1,153 @@
-# Technisch Overleg OAuth
+# Verslag Technisch Overleg OAuth
 
-1 oktober 2026
+**Datum:** 27-10-2026
 
 ## Aanwezigen
-
+ 
 - Alexander Green
 - André van den Nouweland
 - Bauke Rietveld
 - Erwin Reinhoud
 - Hans Hendrikman
 - Heiko Hudig
-- Lizzy Wellink (secretaris)
+- Lizzy Wellink
 - Martin van der Plas
-- Nil Barua (voorzitter)
+- Nil Barua
 - Stas Mironov
 - Tim van der Lippe
 - Tristan Smits
+ 
+## Afwezigen
+ 
+- Arnoud Quanjer
+- Bas Kooij
+- Erwin Willemsen
+- Frank Terpstra
+- Frank van Es
+- Hans Oostrom
+- Jacob-Jan van Harten
+- John Zwart
+- Koos Boersma
+- Martin Borgman
+- Paul Dam
+- Peter Haasnoot
+- Rob Ulrich
+- Ronald Coenen
 
-## Mededelingen
+## 1. Opening & mededelingen (vz)
 
-Nil neemt vanaf dit overleg de voorzittersrol over van Stas.
+Hartelijk welkom namens de voorzitter Nil Barua – Logius Standaarden, bij het Technisch Overleg NLgov OAuth. Nil zal het TO OAuth voortaan overnemen van Stas Mironov als voorzitter.
 
-Martin van der Plas is niet langer direct teamlid van Standaarden, maar werkt nu als system architect bij ART Toegang & Wallet. Hij blijft wel aangehaakt bij dit TO.
+Mededelingen van de voorzitter:
 
-Bauke Rietveld is nieuwe collega. Hij heeft ervaring met afsprakenstelsels (DSGO/Digigo) en als solution architect.
+- Personele mededeling vanuit Logius, Gegevensuitwisselingsteam Standaarden:
+  - In herinnering brengend dat Martin van der Plas geen direct teamlid meer is maar ondertussen in dienst is getreden bij Logius als system architect bij ART Toegang en Wallet (T&W), Productiehuis. In die hoedanigheid en door betrokkenheid op de standaarden blijft hij bij dit Technisch overleg aangehaakt;
+  - Bauke Rietveld nieuwe collega, heeft ervaring opgedaan op het gebied van afsprakenstelsels DSGO (Digigo) en INNOPAY als consultant, en meer dan 10 jaar ervaring als solution architect. Zijn onderwerpen zullen tzt bekend worden;
+- Het vorige TO OAuth was d.d. 9-4-2026. Tussentijds is TO OAuth van juni jl. in afwachting van visievorming bij minBZK geannuleerd geweest om nu na genoeg nieuwe ontwikkelingen weer in oktober 2026 bij elkaar te komen;
+- Gebruikersonderzoek loopt tot eind 2026 onder stakeholders die actief gebruik maken of gebruik willen maken van het profiel. De behandeling van de feedback komen we vandaag later op de agenda op terug. Begin 2027 zullen resultaten gedeeld worden.
 
-Het TO van juni is geannuleerd geweest in afwachting van visievorming bij minBZK. Er is nu voldoende aanleiding om weer bij elkaar te komen.
+  > **Aktiepunt:** TO in jan 2027
 
-Gebruikersonderzoek onder stakeholders loopt tot eind 2026. Resultaten worden begin 2027 gedeeld.
+- Om inhoudelijke verbeteringen te kunnen doen heeft het beheerteam deelgenomen aan de Logius identity & access management hackathon om te kijken naar autorisatie en authenticatie standaarden;
+- De voorzitter licht aan de hand van een sheet van de GDI (Generieke Digitale Infrastructuur) de domeinindeling toe: vier bestaande domeinen en een nieuw vijfde domein Publicatie. Het NLGov OAuth-profiel valt binnen het beheer van Logius onder het domein Toegang. De voorzitter deelt de ambitie om deze positionering te bestendigen en inhoudelijk verder uit te werken.
+- Discussie TO-leden: de positionering is niet eenduidig, omdat het profiel zowel H2M- als M2M-toepassingen ondersteunt. Bij de authorization code flow, waarbij een gebruiker betrokken is (H2M), past het profiel bij Toegang. Bij de client credentials grant (M2M) ligt een relatie met Gegevensuitwisseling voor de hand, mede omdat OAuth in dat domein samen met Digikoppeling wordt toegepast. Een splitsing van het profiel langs deze lijn is als mogelijke oplossing genoemd.
 
-Het beheerteam heeft deelgenomen aan de Logius IAM-hackathon.
+> **Actiepunt:** nader uitzoeken en een voorstel terugkoppelen in het TO.
 
-Discussie over de positionering van het NLgov OAuth-profiel binnen de GDI-domeinen. Het profiel ondersteunt zowel H2M (authorization code flow → domein Toegang) als M2M (client credentials → meer Gegevensuitwisseling). Een splitsing van het profiel langs deze lijn is als mogelijke oplossing genoemd. Nader uitzoeken en voorstel terugkoppelen.
+### Agenda
 
-Verslag van 9 april 2026 stilzwijgend goedgekeurd.
+Agenda wordt gevolgd zoals voorgesteld [Overleg/OAuth/2026-10-01 at main · Logius-standaarden/Overleg · GitHub](https://github.com/Logius-standaarden/Overleg/tree/main/OAuth/2026-10-01)
 
-## Behandeling client-authenticatie / mTLS
+Verslag van de vorige keer, d.d. 9-4-2026 is stilzwijgend zonder verdere aanpassingen goedgekeurd. Het tussenliggend TO-OAuth medio juni 2026 was geannuleerd.
 
-Naar aanleiding van een issue van Tristan is de strategische keuze rond client-authenticatie besproken.
+## 2. Behandeling bespreekpunten OAuth [#135](https://github.com/Logius-standaarden/OAuth-NL-profiel/issues/135) (vz)
 
-Momenteel is private key JWT verplicht (MUST) en mutual TLS (RFC 8705) optioneel (MAY). Publieke CA’s (o.a. DigiCert) stoppen of stoppen begin 2027 met clientAuth EKU. Daardoor gaan mTLS-verbindingen bij certificaatvernieuwing kapot.
+N.a.v. een ingebracht issue door Tristan Smits, en dank daarvoor, is een opmerking opgepakt op de strategische keuze hoe we omgaan met Client-authenticatie situatie in het profiel. Op dit moment verplichten we private key JWT binnen het profiel (MUST), maar we staan ook mutual TLS (TLS client OAuth RFC 8705) optioneel toe (MAY). Want als public Certificate Authority bv DigiCERT definitief stopt met client OAuth optie, met publieke authenticatie alleen server authenticatie en niet client authenticatie mag aanvragen. Public PKI wordt enkel nog voor serverauthenticatie gebruikt (EKU).
 
-Twee opties:
-- **A**: `tls_client_auth` uit het profiel halen → alleen private key JWT. Voorkomt uitval, maar client-authenticatie op transportniveau valt weg.
-- **B**: `tls_client_auth` behouden → Private CA (PKIo) nodig. Drempel voor kleinere organisaties (bijvoorbeeld door aanschaf- en onderhoudskosten).
+Verschillende marktpartijen bekeken en die zijn gestopt (of stoppen begin 2027) met als gevolg dat bij vernieuwing certificaten dan de mTLS verbindingen worden afgebroken omdat EKU enkel toegestaan is. Als de publieke Certificate Authorities (CA's) de optionele mTLS optie niet meer uitgeven straks dan krijg je dus de verplichte JWT.
 
-Besloten om voorlopig `tls_client_auth` als optionele methode te behouden en af te wachten wat iGov doet. Private key JWT blijft de verplichte methode. In het profiel een notitie opnemen over het stoppen van clientAuth EKU bij publieke CA’s, met verwijzing naar Private CA’s. Ontwikkelingen rond DPoP binnen iGov volgen.
+**Samengevat:**
 
-Issue is door Stas ingebracht bij iGov: [Deprecation of TLS client authentication on Public CA’s #99](https://github.com/openid/igov/issues/99).
+- **Optie A\*:** tls_client_auth halen uit het profiel, dus dat we leunen op de private key JWT als enige methode. Voorkomt dat je een uitval krijgt van de mTLS koppelingen, kanttekening Client authenticatie verlies je op transportniveau;
+- **Optie B\*:** willen TLS Client behouden maar dan moeten we dus ook een Private Certificate Authority (PKIo), je moet wel al je ketenpartners 'dwingen' om in een private CA structuur aan te gaan. Voor de overheid is geen financiële beslissing, maar voor kleinere organisaties kan het een drempel opwerpen.
 
-## Thin Profile NLgov OAuth ([#141](https://github.com/Logius-standaarden/OAuth-NL-profiel/issues/141))
+Beslissing die we willen nemen, A\*) willen we dit behouden binnen het profiel NLgov OAuth 2.0, of B\*) of uit het profiel halen, en specifiek specificeren, mTLS variant. DPOP variant sterker laten voorkomen in het profiel dan de RFC 8705.
 
-Discussie of het Nederlandse profiel beter als addendum op iGov kan, of dat de fork behouden moet worden. Een grote wijziging zou een major kunnen worden en dan via MIDO moeten.
+Nieuwe versie iGov versie, kijken ze naar of RFC 8705 een optie is en houden DPOP (Proof of Possession tokens) als nieuwe richting. Als je een Client OAuth gebruikt, dan staat er niks over public of private.
 
-Stas pleit ervoor vooral mee te liften met de modernisering van het OIDC-profiel vanuit iGov (OAuth als basis, daar bovenop OIDC).
+Discussie in de groep TO-leden: op basis van de reacties uit het vorige TO is de wens het profiel in het algemeen meer gelijk te trekken met het iGov-profiel. Binnen iGov is over tls_client_auth (RFC 8705) nog geen definitieve keuze gemaakt. Daarom wordt gekozen om af te wachten wat iGov hiermee doet, en tls_client_auth voorlopig als optionele methode in het profiel te behouden. Private key JWT blijft de verplichte methode.
 
-**Actiepunt:** addendum op iGov-profiel maken (exercitie: wat is relevant en wat valt weg) en inbrengen in het volgende TO.
+Daarnaast is opgemerkt dat overheden de voorkeur geven aan aansluiting bij internationale en Europese standaarden, vooral m.b.t. NLgov OIDC.
 
-## FSC & NLgov OAuth samenhang
+> **Actiepunt:** in het profiel een notitie opnemen dat publieke CA's de ondersteuning voor client-authenticatie (clientAuth EKU) in hun TLS-certificaten beëindigen, met een verwijzing naar Private CA's voor afnemers die deze vorm van client-authenticatie willen blijven gebruiken. De ontwikkelingen binnen iGov, waaronder Proof of Possession (DPoP), volgen.
 
-RINIS doet nog een review op de voorgestelde use-cases. FSC verwijst naar het OAuth-profiel alleen voor de authorization flow. Het FSC-team heeft andere prioriteiten (document-signing-service); structurele aansluiting is niet te verwachten.
+Issue is inmiddels door Stas ingebracht bij iGov en wordt volgende bijeenkomst opgepakt: [Deprecation of TLS client authentication on Public CA's · Issue #99 · openid/igov](https://github.com/openid/igov/issues/99)
 
-In de toekomst meer passief volgen. Afhankelijkheid is er niet.
+## 3. Thin Profile NLgov OAuth Preview [Thin profile #141](https://github.com/Logius-standaarden/OAuth-NL-profiel/pull/141) (vz)
 
-Wel aanhangig maken vanuit beleid / opdrachtgeverschap en onderzoeksresultaten delen op de programmeringstafel.
+Waar ligt de voorkeur voor de vorm van het profiel: addendum op iGov of fork behouden?
 
-## Inleidend document profiel
+Ontwikkelingen van iGov of het profiel zo houden als het nu is? Zou ook een grote wijziging kunnen impliceren en dan zou het een 'major' worden en dus door de governance (MIDO) moeten. I.v.m. deze vraag 'addendum of de fork te behouden', misschien in de vorm van een werkgroep over nadenken?
 
-Uit het gebruikersonderzoek en gesprekken met architecten blijkt dat het profiel technisch zwaar is en niet altijd makkelijk te begrijpen. Adoptie krijgt voorrang → een inleidend document is zinvol.
+Relaties getrokken met OIDC profiel. Stas houdt een betoog om vooral mee te liften met de modernisering van het OIDC profiel vanuit iGov. Uitgangspunt OAuth als basis en daar bovenop het OIDC profiel. Er zijn vooral op het OAuth profiel werkzaamheden geweest de afgelopen tijd.
 
-Document is nog work-in-progress, streven naar 1.0. Suggestie om het inleidend document van Logboek Dataverwerkingen (LDV) als voorbeeld te nemen en o.a. een beslisboom, scenario’s, relaties met NL API-strategie en internationale profielen toe te voegen.
+> **Actiepunt:** addendum op iGov profiel plaatsen zodat een exercitie plaatsvindt, door analyse zie je wat er relevant is en wat wegvalt. Addendum inbrengen in het volgend TO.
 
-Akkoord om op de backlog te zetten, wel een update doen.
+## 4. FSC & NLgov OAuth samenhang (vz)
 
-## Rondvraag
+De status van de werkgroep is dat er nog een review wordt gedaan door RINIS over de voorgestelde use-cases m.b.t. gebruik van FSC en OAuth. Wat is de mening van het TO, is het verstandig om de twee te koppelen/combineren? Hoe wordt er gestaan in het Digikoppeling REST profiel FSC, daar waar het voorstel is afgeschoten met een beslisboom erin (Politie) om de kaders duidelijk te maken. FSC verwijst naar OAuth profiel slechts om de autorisation flow. Het FSC team en werkgroep heeft andere prioriteiten, momenteel focus op document-signing-service. Daar is geen aansluiting in te verwachten.
 
-Interesse in:
-- DPoP / Proof of Possession in het profiel
-- RAR voorstellen bij iGov
-- Aandacht voor OIDC en Europese ontwikkelingen
+In de toekomst meer passief erin gaan zitten, de afhankelijkheid is er niet.
 
-Volgende vergadering: **14 januari 2027**, 10:00–11:15 uur.
+> **Actiepunt:** Wel kunnen we het aanhangig maken vanuit beleid (en houden tegen het opdrachtgeverschap), onderzoeksresultaten delen vanuit Logius. Op de programmeringstafel inbrengen.
+
+## 5. Inleidend document profiel [#142](https://github.com/Logius-standaarden/OAuth-NL-profiel/issues/142) (vz)
+
+Aangaande het inleidende document het NLgov OAuth profiel de vraag of daar behoefte aan is gezien het gebruikersonderzoek en de gesprekken die we hebben gevoerd met o.a. experts (Architecten) is ondervonden dat er veel technisch details bevat en niet altijd eenvoudig te begrijpen.
+
+Aan het onderzoek willen we vooral overhouden dat we adoptie voorrang geven en daarmee is een inleidend document zinvol. Het document bevindt zich in 'work in progress' fase en kan nog altijd verbetering gebruiken. We streven naar een 1.0. versie en daarmee zou jullie commentaar/reviews van belang zijn.
+
+We willen het inleidend document LDV (Logboek Dataverwerking) als voorbeeld willen volgen. En TO-lid voegt toe om een beslisboom op te nemen om te onderbouwen waarom dit een belangrijke standaard is en scenario's toelichten, samenvatten wat er speelt, profilering in PT GU of PT Toegang, etc. Aanvullend, lijntje leggen met NL API strategie, status op KP-API, internationale profielen. Zou verrijkt kunnen worden met use-cases.
+
+Prioritering binnen het Logius team verder te bepalen.
+
+> **Akkoord:** om op de backlog te zetten, maar wel een 'update' doen
+
+## 6. Rondvraag en afsluiting
+
+Overige onderwerpen waar interesse voor is:
+
+- Zou ook DPOP/ Proof of Possession in het profiel opgenomen kunnen worden;
+- Ook RAR voorstellen bij een iGov;
+- Aandacht voor OIDC en volgen van Europese ontwikkelingen.
+
+OpenID Connect (OIDC) is publiek, een volledig open standaard die vrij beschikbaar is voor het publiek. Iedereen kan de specificaties inzien, gebruiken en implementeren zonder licentiekosten - Open ID Foundation.
+
+Mochten er nog personen geïnteresseerd zijn om deel uit te maken van het Technisch Overleg OAuth blijven van harte welkom via een aanmelding op [api@logius.nl](mailto:api@logius.nl).
+
+Hartelijk dank voor uw aanwezigheid en bijdragen namens de voorzitter.
+
+Sluiting van de vergadering 11:10 uur.
+
+**Volgende vergadering staat gepland voor 14 januari 2027 van 10:00-11:15 uur**
 
 ## Actiepunten
 
-- Resultaten gebruikersonderzoek delen in het TO van januari 2027.
-- Positionering van het profiel (H2M vs M2M / domein Toegang of Gegevensuitwisseling) nader uitzoeken en voorstel terugkoppelen.
-- In het profiel een notitie opnemen over het stoppen van clientAuth EKU bij publieke CA’s + verwijzing naar Private CA’s. Ontwikkelingen iGov/DPoP volgen.
-- Addendum op iGov-profiel maken en inbrengen in het volgende TO.
-- FSC & OAuth-samenhang aanhangig maken vanuit beleid / programmeringstafel.
-- Inleidend document op de backlog zetten en een update doen (richting 1.0).
-- :pushpin: **Huiswerk voor leden:** nadenken over de gewenste vorm van het profiel (addendum op iGov of fork behouden) zodat hier in januari een besluit over genomen kan worden.
+G = gesloten / O = openstaand
+
+| Datum/nr | Omschrijving | Verantwoordelijk | |
+|---|---|---|---|
+| 110424/02 | Toetsing of er sprake is van Excellent beheer bij het Forum Standaardisatie. Navraag doen. | Martin van der Plas | G |
+| 090724/07 | Open ID Connect en iGOV wat het zijn en hoe het bij iGOV zit plus de relaties leggen. Ergo samenhangende set voor nieuwe versie 1.2. schrijven. | Martin vd P | O |
+| 101024/10 | Use case token exchange rfc 8693 - Behoefte aan procesbeschrijvingen, over meerdere organisaties heen over API token exchange. Genoeg aanknopingspunten om deze binnen versie 1.2 op te pakken. | Heiko | |
+| 090125/28 | Inleidend document, graag feedback/input.<br>NB. Is ook issue aangemaakt voor segmentering. | Alle TO-leden | G |
+| 091025/29 | Domein architect Toegang, verouderde koppelvlakken punt, team GU Standaarden die een bijdrage leveren aan de strategie wat in een memo komt als discussiedocument | Logius 2026/2027? | O |
+| 091025/30 | Update Beslisboom (van Politie) wordt beschikbaar gesteld, handig voor intern gebruik. | Stas | G |
+| 091025/31 | Op functioneel toepassingsgebied de verduidelijking zoeken. 1) Vraag aan stakeholders om hun idee te delen? 2) Hoe zou je je het moeten verduidelijken (zonder beïnvloeding FSC) | Logius | G |
+| 091025/32 | Functioneel toepassingsgebied. Afstemming met FSC m.b.t. conflicterend aspect machine-to-machine, verduidelijking/uitbreiding naar zowel users als machines (standaarden zoveel mogelijk op elkaar laten lijken) | Logius/Stas | G |
+| 011026/33 | Resultaten gebruikersonderzoek delen in het TO. | Logius | O |
+| 011026/34 | Positionering van het profiel (domein Toegang of Gegevensuitwisseling) nader uitzoeken en een voorstel terugkoppelen in het TO. | Logius | O |
+| 011026/35 | In het profiel een notitie opnemen dat publieke CA's de ondersteuning voor client-authenticatie (clientAuth EKU) in hun TLS-certificaten beëindigen, met een verwijzing naar Private CA's| Logius | O |
+| 011026/36 | Addendum op het iGov-profiel opstellen en inbrengen in het TO. | Logius | O |
+| 011026/37 | Samenhang FSC en OAuth aanhangig maken vanuit beleid, onderzoeksresultaten delen en inbrengen op de Programmeringstafel. | Logius | O |
+| 011026/38 | Inleidend document op de backlog zetten. | Logius | O |
